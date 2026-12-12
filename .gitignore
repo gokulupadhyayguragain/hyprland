@@ -1,0 +1,8 @@
+# IGNORE ALL FILES AND FOLDERS
+*
+
+# EXCEPT THE .config/hypr FILES AND FOLDERS
+!.gitignore
+!.config/
+!.config/hypr/
+!.config/hypr/**

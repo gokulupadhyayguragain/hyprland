@@ -1,0 +1,19 @@
+[mgr]
+prepend_keymap = [
+  { on = [ "q" ], run = "quit", desc = "Quit" },
+  { on = [ "Q" ], run = "quit --no-cwd-file", desc = "Quit without saving directory" },
+  { on = [ "<Enter>" ], run = "enter", desc = "Open directory or file" },
+  { on = [ "h" ], run = "leave", desc = "Go to parent directory" },
+  { on = [ "l" ], run = "enter", desc = "Enter directory" },
+  { on = [ "H" ], run = "back", desc = "Previous directory" },
+  { on = [ "L" ], run = "forward", desc = "Next directory" },
+  { on = [ "." ], run = "hidden toggle", desc = "Toggle hidden files" },
+  { on = [ "y" ], run = "yank", desc = "Copy selected files" },
+  { on = [ "x" ], run = "yank --cut", desc = "Cut selected files" },
+  { on = [ "p" ], run = "paste", desc = "Paste files" },
+  { on = [ "d" ], run = "remove", desc = "Delete selected files" },
+  { on = [ "a" ], run = "create", desc = "Create file or directory" },
+  { on = [ "r" ], run = "rename", desc = "Rename selected file" },
+  { on = [ "/" ], run = "find", desc = "Find files" },
+  { on = [ "s" ], run = "search --via=fd", desc = "Search files" },
+]

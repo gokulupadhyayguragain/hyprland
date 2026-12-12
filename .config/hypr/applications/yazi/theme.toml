@@ -1,0 +1,9 @@
+[flavor]
+dark = "default"
+light = "default"
+
+[icon]
+globs = []
+dirs = []
+files = []
+exts = []
