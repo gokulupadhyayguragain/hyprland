@@ -3,6 +3,8 @@
 
 # EXCEPT THE .config/hypr FILES AND FOLDERS
 !.gitignore
+!.bashrc
+!README.adoc
 !.config/
 !.config/hypr/
 !.config/hypr/**

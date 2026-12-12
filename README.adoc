@@ -1,0 +1,100 @@
+= GoCools Hyprland Dotfiles
+:toc:
+
+This repository holds the Hyprland configuration files and the shell startup file for this setup.
+
+== What is in the repository
+
+[source]
+----
+~
+├── .bashrc                  # bash startup file
+├── .gitignore               # tracks only the files listed here
+└── .config/hypr/            # Hyprland configuration
+----
+
+== Folder structure of .config/hypr
+
+[source]
+----
+.config/hypr/
+├── hyprland.conf            # main entry file, sources all other files
+├── configs/
+│   ├── environment.conf     # session environment variables
+│   ├── variables.conf       # $mainMod and app variables
+│   ├── monitor.conf         # monitor layout
+│   └── input.conf           # keyboard, mouse and touchpad
+├── modules/
+│   ├── appearance.conf      # gaps, borders, rounding, opacity, blur
+│   ├── animations.conf      # curves and window animations
+│   ├── autostart.conf       # programs started at login
+│   ├── keybindings.conf     # keyboard shortcuts
+│   └── windowrules.conf     # window rules
+├── applications/
+│   ├── kitty/
+│   │   ├── kitty.conf       # terminal settings
+│   │   └── theme.conf       # terminal colors, replaced by theme toggle
+│   ├── rofi/
+│   │   ├── sidebar.rasi     # app launcher, dark
+│   │   └── sidebar-light.rasi # app launcher, light
+│   ├── waybar/
+│   │   ├── config.jsonc     # top bar modules
+│   │   └── style.css        # top bar colors, replaced by theme toggle
+│   └── yazi/
+│       ├── yazi.toml        # file manager settings
+│       ├── keymap.toml      # file manager keys
+│       └── theme.toml       # file manager colors
+├── scripts/
+│   ├── apps-panel.sh        # opens rofi with the current theme
+│   └── theme-toggle.sh      # switches between dark and light
+└── themes/
+    ├── current              # name of the active theme: dark or light
+    ├── dark.css             # combined dark style for the bar
+    ├── light.css            # combined light style for the bar
+    ├── dark/
+    │   ├── kitty.conf       # dark terminal colors
+    │   ├── rofi.rasi        # dark launcher colors
+    │   └── waybar.css       # dark bar colors
+    └── light/
+        ├── kitty.conf       # light terminal colors
+        ├── rofi.rasi        # light launcher colors
+        └── waybar.css       # light bar colors
+----
+
+== How the files work together
+
+`hyprland.conf` loads the files in `configs/` and `modules/` with `source`.
+The app variables in `configs/variables.conf` start programs from `applications/`.
+`modules/autostart.conf` starts Waybar with the files in `applications/waybar/`.
+`scripts/theme-toggle.sh` copies one theme folder in `themes/` to the app folders,
+and writes the chosen name to `themes/current`.
+
+== Install
+
+[source,bash]
+----
+mkdir -p ~/.config
+cp -r .config/hypr ~/.config/hypr
+cp .bashrc ~/.bashrc
+----
+
+Log out and log in again to start Hyprland with the new files.
+
+== Keybindings
+
+[cols="1,2"]
+|===
+| Keys | Action
+
+| `SUPER + D` | Terminal (kitty)
+| `SUPER + E` | File manager (yazi)
+| `SUPER + W` | Browser (Chrome)
+| `SUPER + R` | App launcher (rofi)
+| `SUPER + Q` | Close window
+| `SUPER + V` | Toggle floating window
+| `SUPER + F` | Fullscreen
+| `SUPER + 1..5` | Switch workspace
+| `SUPER + SHIFT + 1..5` | Move window to workspace
+| `SUPER + L` | Lock screen
+| `SUPER + M` | Exit Hyprland
+|===
